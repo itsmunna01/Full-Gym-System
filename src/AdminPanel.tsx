@@ -172,9 +172,9 @@ function AdminLogin({ onLogin }: { onLogin: () => void }) {
 
   return (
     <main className="admin-login-screen">
-      <a className="admin-login-back" href="/">← Back to Fitness Care</a>
+      <a className="admin-login-back" href={import.meta.env.BASE_URL}>← Back to Fitness Care</a>
       <section className="admin-login-card" aria-labelledby="admin-login-title">
-        <a className="admin-login-brand" href="/" aria-label="Fitness Care home"><span>F<span>.</span></span><strong>FITNESS<br />CARE</strong></a>
+        <a className="admin-login-brand" href={import.meta.env.BASE_URL} aria-label="Fitness Care home"><span>F<span>.</span></span><strong>FITNESS<br />CARE</strong></a>
         <div className="admin-login-kicker"><i /> SECURE AREA</div>
         <h1 id="admin-login-title">Admin sign in<span>.</span></h1>
         <p>Sign in to manage Fitness Care member records.</p>
@@ -299,16 +299,16 @@ export default function AdminPanel() {
   return (
     <div className="admin-app">
       <aside className="admin-sidebar">
-        <a className="admin-brand" href="/" aria-label="Fitness Care website"><span className="admin-brand-mark">F<span>.</span></span><span>FITNESS<br />CARE</span></a>
+        <a className="admin-brand" href={import.meta.env.BASE_URL} aria-label="Fitness Care website"><span className="admin-brand-mark">F<span>.</span></span><span>FITNESS<br />CARE</span></a>
         <div className="admin-sidebar-caption">WORKSPACE</div>
         <a className={`admin-nav-link${activeNav === "overview" ? " is-active" : ""}`} href="#overview" onClick={() => setActiveNav("overview")} aria-current={activeNav === "overview" ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Overview</a>
         <a className={`admin-nav-link${activeNav === "members" ? " is-active" : ""}`} href="#members" onClick={() => setActiveNav("members")} aria-current={activeNav === "members" ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.4-3.5 2.5-5.4 6.2-5.4s5.8 1.9 6.2 5.4M16 5.1a3.5 3.5 0 0 1 0 6.8m1.2 3c2.3.7 3.6 2.4 4 5.1"/></svg>Members<span className="admin-nav-count">{members.length}</span></a>
         <a className={`admin-nav-link${activeNav === "trainers" ? " is-active" : ""}`} href="#trainers" onClick={() => setActiveNav("trainers")} aria-current={activeNav === "trainers" ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20c.5-4.1 3-6.2 7.5-6.2s7 2.1 7.5 6.2M18.5 4.5l2 2m-2 2 2-2"/></svg>Trainers<span className="admin-nav-count">{trainers.length}</span></a>
-        <div className="admin-sidebar-bottom"><div className="admin-avatar">FC</div><div><strong>Gym admin</strong><span>Admin workspace</span></div><a href="/" aria-label="Return to website">↗</a></div>
+        <div className="admin-sidebar-bottom"><div className="admin-avatar">FC</div><div><strong>Gym admin</strong><span>Admin workspace</span></div><a href={import.meta.env.BASE_URL} aria-label="Return to website">↗</a></div>
       </aside>
 
       <main className="admin-main">
-        <header className="admin-topbar"><div><span className="admin-topbar-kicker">FITNESS CARE / MANAGEMENT</span><a className="admin-view-site" href="/">View website <span>↗</span></a></div><div className="admin-topbar-right"><span className="admin-live-dot" /> Admin session <div className="admin-top-avatar">FC</div><button className="admin-logout" type="button" onClick={logout}>Log out</button></div></header>
+        <header className="admin-topbar"><div><span className="admin-topbar-kicker">FITNESS CARE / MANAGEMENT</span><a className="admin-view-site" href={import.meta.env.BASE_URL}>View website <span>↗</span></a></div><div className="admin-topbar-right"><span className="admin-live-dot" /> Admin session <div className="admin-top-avatar">FC</div><button className="admin-logout" type="button" onClick={logout}>Log out</button></div></header>
         <div className="admin-content">
           <div className="admin-page-heading" id="overview"><div><div className="admin-eyebrow">{todayLabel}</div><h1>Welcome back<span>.</span></h1><p>Here’s your gym at a glance. Manage members, subscriptions, and your coaching team.</p></div><button className="admin-button admin-button-primary" type="button" onClick={() => { setEditing(null); setFormOpen(true); }}><span className="admin-plus">+</span> Add member</button></div>
 
