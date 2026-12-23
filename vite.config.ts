@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages project-site URL: https://<owner>.github.io/<repo>/
+  base: "/Full-Gym-System/",
   server: {
     host: "0.0.0.0",
     // Arena's live preview uses a generated e2b.app hostname.
