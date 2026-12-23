@@ -441,7 +441,7 @@ function PublicWebsite() {
 
         <section className="personal-training-section" id="personal-training" aria-labelledby="personal-training-title">
           <div className="personal-training-photo">
-            <img src=`${import.meta.env.BASE_URL}images/strength.jpg` alt="A member working through a coached strength-training session" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}images/strength.jpg`} alt="A member working through a coached strength-training session" loading="lazy" />
             <span className="personal-training-photo-tag">ONE-TO-ONE COACHING</span>
           </div>
           <div className="personal-training-copy">
