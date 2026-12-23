@@ -1,70 +1,55 @@
-# 🏋️ GYM System
+# Fitness Care — Gym Website
 
-A full gym management web application built with **Node.js + Express + SQLite**.
-Manage members, membership plans, classes & bookings, trainers, workout/diet plans,
-payments, and daily check-ins — all from one dashboard.
+A React + TypeScript + Vite frontend for the Fitness Care gym website, including a public landing page and a client-side admin dashboard demo.
 
-## Features
+## Run locally
 
-| Area | What you can do |
-|---|---|
-| 📊 **Dashboard** | Live stats: members, revenue, check-ins today, today's classes, memberships expiring soon |
-| 👥 **Members** | Add/edit/delete members, assign plans, search, renew membership, track expiry date |
-| 📅 **Classes** | Weekly class schedule with capacity, book/unbook members, full/partial badges |
-| 🧑‍🏫 **Trainers** | Trainer profiles with specialty, assigned classes count |
-| 🏋️ **Plans** | Membership plans (price + duration) and per-member workout & diet plans |
-| 💰 **Payments** | Record payments (cash/card/bKash/bank), filter by month, totals |
-| ✅ **Check-ins** | Daily check-in per member with membership validity enforcement |
-
-## Tech stack
-
-- **Backend:** Node.js, Express REST API (`/api/...`)
-- **Database:** SQLite via `better-sqlite3` (file: `data/gym.db`)
-- **Frontend:** Vanilla HTML/CSS/JS (no build step), served from `public/`
-
-## Project structure
-
-```
-GYM-system/
-├── server.js            # Express app & entry point
-├── config/db.js         # SQLite connection + schema
-├── routes/              # REST routers (members, classes, trainers, plans, payments, checkins, dashboard)
-├── public/              # Frontend (index.html, css, js)
-├── scripts/seed.js      # Demo data seeder
-├── data/                # SQLite database (auto-created)
-└── package.json
-```
-
-## Getting started
+Requirements: Node.js 22 or newer.
 
 ```bash
-npm install        # install dependencies
-npm run seed       # optional: load demo data
-npm start          # start the server on http://localhost:3000
-```
-
-For development with auto-reload:
-
-```bash
+npm ci
 npm run dev
 ```
 
-## API overview
+Create a production build:
 
-| Endpoint | Methods |
-|---|---|
-| `/api/members` | GET, POST · `/:id` GET, PUT, DELETE · `/:id/renew` POST |
-| `/api/trainers` | GET, POST · `/:id` GET, PUT, DELETE |
-| `/api/classes` | GET, POST · `/:id` GET, PUT, DELETE · `/:id/book` POST · `/:id/book/:memberId` DELETE |
-| `/api/plans/membership` | GET, POST · `/membership/:id` PUT, DELETE |
-| `/api/plans/workout` · `/api/plans/diet` | GET, POST · `/:id` PUT, DELETE |
-| `/api/payments` | GET (`?month=YYYY-MM`), POST · `/:id` DELETE |
-| `/api/checkins` | GET (`?date=YYYY-MM-DD`), POST · `/:id` DELETE |
-| `/api/dashboard` | GET — aggregated stats |
+```bash
+npm run build
+npm run preview
+```
 
-## Notes
+## Deploy to GitHub Pages
 
-- Membership expiry is computed from `join_date + plan duration`.
-- Check-ins are rejected for suspended or expired members.
-- Class bookings are rejected when the class is full or already booked.
-- The database file lives in `data/` and is git-ignored; delete it and re-run `npm run seed` to reset.
+This repository is configured for the project-site URL:
+
+https://itsmunna01.github.io/Full-Gym-System/
+
+A GitHub Actions workflow in `.github/workflows/deploy.yml` builds the Vite app and deploys the `dist` directory whenever a commit is pushed to `main`.
+
+One-time repository setup:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish successfully.
+4. Visit the URL above.
+
+The Vite base path and in-app admin links are configured for the repository subpath. The admin demo route is:
+
+https://itsmunna01.github.io/Full-Gym-System/admin
+
+## Important: admin dashboard limitations
+
+GitHub Pages hosts static files only. It cannot run an Express/Node.js API or an SQLite database. The current admin screen is a frontend demonstration:
+
+- The demo sign-in is client-side only and is **not secure authentication**. The demo credentials are present in public frontend code and must never be used for real accounts.
+- Member and trainer records are stored in the current browser's `localStorage`; they are not shared with other devices or staff members.
+- Clearing browser storage or using another browser/device will not preserve or synchronize those records.
+
+For a real gym management system, connect the frontend to a hosted backend and database (for example, a secured API with PostgreSQL/Supabase or Firebase), and implement server-side authentication and authorization before storing real member information.
+
+## Tech stack
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS 4
