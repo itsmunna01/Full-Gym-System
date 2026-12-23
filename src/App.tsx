@@ -245,7 +245,7 @@ function PublicWebsite() {
 
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-media" aria-hidden="true" />
+          <div className="hero-media" style={{ backgroundImage: `url("${import.meta.env.BASE_URL}images/hero-gym.jpg")` }} aria-hidden="true" />
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-inner page-container">
             <div className="hero-content">
