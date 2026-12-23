@@ -573,8 +573,7 @@ function PublicWebsite() {
 }
 
 export default function App() {
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  const adminPath = `${basePath}/admin`.replace(/\/+/g, "/");
   const route = window.location.pathname.replace(/\/+$/, "") || "/";
-  return route === adminPath || route.startsWith(`${adminPath}/`) ? <AdminPanel /> : <PublicWebsite />;
+  const isAdminRoute = /(?:^|\/)admin(?:\/|$)/i.test(route);
+  return isAdminRoute ? <AdminPanel /> : <PublicWebsite />;
 }
