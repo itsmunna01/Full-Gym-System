@@ -7,7 +7,7 @@ const trainingAreas = [
     name: "Strength",
     description:
       "Build real-world strength with purposeful programming, expert guidance, and room to progress at your own pace.",
-    image: "/images/strength.jpg",
+    image: `${import.meta.env.BASE_URL}images/strength.jpg`,
     alt: "Athlete training with a barbell in the gym",
   },
   {
@@ -15,7 +15,7 @@ const trainingAreas = [
     name: "Conditioning",
     description:
       "Find your edge, improve your endurance, and discover just how good moving can feel.",
-    image: "/images/conditioning.jpg",
+    image: `${import.meta.env.BASE_URL}images/conditioning.jpg`,
     alt: "Athlete training on a rowing machine",
   },
   {
@@ -23,7 +23,7 @@ const trainingAreas = [
     name: "Recovery",
     description:
       "Make space to reset. Mobility and mindful movement help you come back stronger, every time.",
-    image: "/images/recovery.jpg",
+    image: `${import.meta.env.BASE_URL}images/recovery.jpg`,
     alt: "Athlete stretching in a calm training studio",
   },
 ];
@@ -343,7 +343,7 @@ function PublicWebsite() {
 
         <section className="space-section" id="space" aria-labelledby="space-title">
           <div className="space-media">
-            <img src="/images/studio.jpg" alt="The thoughtfully designed Fitness Care training space" loading="lazy" />
+            <img src={`${import.meta.env.BASE_URL}images/studio.jpg`} alt="The thoughtfully designed Fitness Care training space" loading="lazy" />
           </div>
           <div className="space-content">
             <SectionLabel>03 / The space</SectionLabel>
@@ -441,7 +441,7 @@ function PublicWebsite() {
 
         <section className="personal-training-section" id="personal-training" aria-labelledby="personal-training-title">
           <div className="personal-training-photo">
-            <img src="/images/strength.jpg" alt="A member working through a coached strength-training session" loading="lazy" />
+            <img src=`${import.meta.env.BASE_URL}images/strength.jpg` alt="A member working through a coached strength-training session" loading="lazy" />
             <span className="personal-training-photo-tag">ONE-TO-ONE COACHING</span>
           </div>
           <div className="personal-training-copy">
